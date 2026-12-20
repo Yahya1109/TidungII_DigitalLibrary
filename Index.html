@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173c58">
+<title>Tidung 2 Digital Library</title>
+<style>
+:root{--navy:#173c58;--navy2:#214f70;--blue:#2d7897;--teal:#318b88;--gold:#e8bb65;--ink:#203247;--muted:#718096;--bg:#f3f6fa;--line:#e4eaf0;--white:#fff;--shadow:0 12px 32px rgba(24,55,82,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,Arial,Helvetica,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.login-screen{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;background:#fff}
+.login-art{background:linear-gradient(145deg,#173c58,#287b91);color:#fff;padding:clamp(28px,6vw,78px);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.login-art:before,.login-art:after{content:"";position:absolute;border:1px solid #ffffff20;border-radius:50%;width:440px;height:440px;right:-130px;top:12%}.login-art:after{width:300px;height:300px;right:-55px;top:23%}
+.brandline{display:flex;gap:12px;align-items:center;position:relative;z-index:1}.brandmark{height:48px;width:48px;background:#fff;color:var(--navy);border-radius:15px;display:grid;place-items:center;font-size:25px}.brandline strong{display:block;letter-spacing:.4px}.brandline small{color:#d1e2eb}
+.art-copy{position:relative;z-index:1;max-width:560px;margin:50px 0}.art-copy .eyebrow{color:#c5e0e8;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:bold}.art-copy h1{font-size:clamp(34px,5vw,57px);line-height:1.08;margin:14px 0}.art-copy p{color:#e1edf2;max-width:470px;font-size:16px}.book-illustration{font-size:clamp(70px,12vw,125px);margin-top:24px;filter:drop-shadow(0 15px 18px #102b3b55)}.art-foot{position:relative;z-index:1;color:#d1e2eb;font-size:12px}
+.login-side{display:flex;align-items:center;justify-content:center;padding:30px}.login-card{width:min(420px,100%)}.login-card h2{font-size:28px;margin:0 0 6px;color:var(--navy)}.sub{color:var(--muted);margin:0 0 25px}.role-tabs{display:grid;grid-template-columns:1fr 1fr;background:#edf2f6;padding:5px;border-radius:12px;margin-bottom:22px}.role-tabs button{border:0;border-radius:9px;padding:11px;background:transparent;color:#607286;font-weight:bold}.role-tabs button.active{background:#fff;color:var(--navy);box-shadow:0 2px 8px #173c5815}.field-label{display:block;font-size:12px;font-weight:bold;color:#536579;margin:14px 0 6px}.field{width:100%;border:1px solid #dce4ec;background:#fff;border-radius:11px;padding:12px 13px;outline:none;color:var(--ink)}.field:focus{border-color:var(--blue);box-shadow:0 0 0 3px #246d9118}.primary{background:var(--navy);color:#fff;border:0;border-radius:11px;padding:12px 16px;font-weight:bold}.primary:hover{background:#245675}.login-submit{width:100%;margin-top:20px}.hint{font-size:11px;color:#8290a0;margin-top:16px;line-height:1.6}.error{font-size:12px;color:#a33;background:#fff0ef;padding:9px 11px;border-radius:9px;margin-top:12px}
+.app{min-height:100vh}.topbar{background:var(--navy);color:#fff;padding:13px max(18px,calc((100% - 1220px)/2));display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{display:flex;align-items:center;gap:10px}.brand .brandmark{height:39px;width:39px;border-radius:12px;font-size:20px}.brand strong{display:block;font-size:13px;letter-spacing:.3px}.brand small{color:#c9dce9;font-size:11px}.user-tools{display:flex;align-items:center;gap:12px}.user-info{text-align:right;font-size:12px}.user-info span{display:block;color:#c9dce9;font-size:10px}.logout{border:1px solid #ffffff55;background:#ffffff12;color:#fff;border-radius:9px;padding:8px 12px;font-size:12px}
+.layout{max-width:1220px;margin:auto;padding:24px 20px 55px;display:grid;grid-template-columns:220px 1fr;gap:22px}.sidebar{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;height:max-content;box-shadow:var(--shadow)}.side-label{text-transform:uppercase;letter-spacing:1.2px;font-size:10px;color:#98a5b3;font-weight:bold;padding:9px 10px}.navbtn{width:100%;display:flex;align-items:center;gap:10px;border:0;background:transparent;color:#607286;padding:11px 10px;border-radius:10px;text-align:left;margin:2px 0}.navbtn.active,.navbtn:hover{background:#edf4f7;color:var(--navy);font-weight:bold}.navicon{width:21px;text-align:center;font-size:16px}.main{min-width:0}.welcome{background:linear-gradient(110deg,#173c58,#287b91);border-radius:19px;color:#fff;padding:27px 30px;position:relative;overflow:hidden}.welcome:after{content:"📚";font-size:105px;position:absolute;right:35px;bottom:-20px;opacity:.17}.welcome .eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:1.7px;color:#c9e1e8}.welcome h1{font-size:clamp(23px,3vw,32px);margin:7px 0}.welcome p{margin:0;color:#e0edf2;max-width:620px}.date-label{font-size:11px;color:#d2e5eb;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:17px 0}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.stat{padding:15px}.stat-top{display:flex;justify-content:space-between;align-items:center;color:#7b8998;font-size:11px}.stat-icon{width:31px;height:31px;border-radius:10px;background:#edf4f7;display:grid;place-items:center;font-size:16px}.stat b{font-size:25px;display:block;color:var(--navy);margin-top:8px}.stat small{font-size:10px;color:#8a98a8}
+.content-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:14px;margin-top:15px}.panel{padding:18px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.panel-head h3{font-size:15px;margin:0}.panel-head small{color:var(--muted);font-size:11px}.book-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.book{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}.cover{height:105px;display:grid;place-items:center;color:#fff;font-size:35px;background:linear-gradient(145deg,#377d91,#173c58)}.cover.c2{background:linear-gradient(145deg,#d29b55,#955d3d)}.cover.c3{background:linear-gradient(145deg,#75a68c,#286b65)}.cover.c4{background:linear-gradient(145deg,#8c80b6,#4d477f)}.book-body{padding:10px}.book-body b{display:block;font-size:12px;line-height:1.35}.book-body small{display:block;color:var(--muted);font-size:10px;margin:4px 0 8px}.tag{display:inline-block;font-size:9px;background:#eaf3f6;color:#276579;padding:3px 7px;border-radius:99px}.tiny-btn{border:0;background:#edf3f7;color:var(--navy);border-radius:8px;padding:7px 9px;font-size:10px;font-weight:bold;width:100%;margin-top:8px}.activity{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid #edf1f5}.activity:last-child{border:0}.activity-icon{height:31px;width:31px;border-radius:10px;background:#edf4f7;display:grid;place-items:center;flex:none}.activity b{display:block;font-size:11px}.activity small{font-size:10px;color:var(--muted)}
+.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.quick{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fff;text-align:left;color:var(--ink)}.quick:hover{border-color:#9dbac9;background:#f8fbfc}.quick span{font-size:20px;display:block;margin-bottom:6px}.quick b{font-size:11px}.quick small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.notice{background:#fff8e8;border:1px solid #f3dfad;color:#75551a;padding:11px 13px;border-radius:11px;font-size:11px;margin-top:15px}.page-title{margin:2px 0 15px}.page-title h2{margin:0;font-size:22px;color:var(--navy)}.page-title p{margin:4px 0;color:var(--muted);font-size:12px}
+.table-wrap{overflow:auto}.data-table{width:100%;border-collapse:collapse;font-size:12px}.data-table th,.data-table td{text-align:left;padding:11px;border-bottom:1px solid var(--line);white-space:nowrap}.data-table th{color:#728195;font-size:10px;text-transform:uppercase;letter-spacing:.5px}.empty{padding:28px;text-align:center;color:var(--muted);font-size:12px}
+.modal-back{position:fixed;inset:0;background:#10253899;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal-back.show{display:flex}.modal{background:#fff;border-radius:18px;padding:22px;width:min(500px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 60px #10253844}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.modal-head h3{margin:0;font-size:18px}.x{border:0;background:#eef2f6;border-radius:9px;padding:6px 10px}.footer{text-align:center;color:#8a98a8;font-size:11px;padding:20px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{display:flex;overflow:auto;gap:4px;padding:8px}.side-label{display:none}.navbtn{white-space:nowrap;width:auto;margin:0}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.login-screen{grid-template-columns:1fr}.login-art{min-height:245px;padding:22px}.art-copy{margin:28px 0 0}.art-copy h1{font-size:32px}.art-copy p{font-size:13px}.book-illustration{display:none}.art-foot{margin-top:20px}.login-side{padding:28px 22px 40px}.topbar{padding:11px 13px}.user-info{display:none}.layout{padding:14px 12px 35px;gap:12px}.welcome{padding:22px}.welcome:after{right:5px;font-size:75px}.stats{gap:8px}.stat{padding:12px}.stat b{font-size:21px}.content-grid{grid-template-columns:1fr}.book-grid{grid-template-columns:repeat(2,1fr)}.quick-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<section id="loginScreen" class="login-screen">
+  <div class="login-art">
+    <div class="brandline"><div class="brandmark">📖</div><div><strong>TIDUNG 2 DIGITAL LIBRARY</strong><small>UPT SPF SD Inpres Tidung 2</small></div></div>
+    <div class="art-copy"><div class="eyebrow">Ruang belajar tanpa batas</div><h1>Satu Perpustakaan,<br>Ribuan Pengetahuan.</h1><p>Mari membaca, menjelajahi hal baru, dan membangun budaya literasi bersama.</p><div class="book-illustration">📚</div></div>
+    <div class="art-foot">© 2026 UPT SPF SD Inpres Tidung 2 · Makassar</div>
+  </div>
+  <div class="login-side">
+    <div class="login-card">
+      <h2>Selamat datang!</h2><p class="sub">Masuk untuk melanjutkan ke perpustakaan digital sekolah.</p>
+      <div class="role-tabs"><button id="adminTab" class="active" onclick="setRole('admin')">Admin</button><button id="studentTab" onclick="setRole('student')">Siswa</button></div>
+      <form onsubmit="login(event)">
+        <label class="field-label" id="idLabel" for="loginId">Username admin</label>
+        <input class="field" id="loginId" autocomplete="username" placeholder="Masukkan username" required>
+        <label class="field-label" for="loginPin">PIN</label>
+        <input class="field" id="loginPin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Masukkan PIN" required>
+        <div id="loginError" class="error hidden">ID pengguna atau PIN tidak sesuai.</div>
+        <button class="primary login-submit" type="submit">Masuk ke Perpustakaan →</button>
+      </form>
+      <div class="hint" id="loginHint">Demo offline: Admin <b>admin</b> · PIN <b>123456</b>.<br>Login ini hanya untuk pratinjau; ganti autentikasi sebelum digunakan sungguhan.</div>
+    </div>
+  </div>
+</section>
+
+<section id="appScreen" class="app hidden">
+<header class="topbar">
+ <div class="brand"><div class="brandmark">📖</div><div><strong>TIDUNG 2 DIGITAL LIBRARY</strong><small>UPT SPF SD Inpres Tidung 2</small></div></div>
+ <div class="user-tools"><div class="user-info"><b id="userName">Pengguna</b><span id="userRole">Administrator</span></div><button class="logout" onclick="logout()">Keluar ↗</button></div>
+</header>
+<div class="layout">
+ <aside class="sidebar">
+  <div class="side-label">Menu utama</div>
+  <button class="navbtn active" data-page="dashboard" onclick="showPage('dashboard',this)"><span class="navicon">⌂</span>Dashboard</button>
+  <button class="navbtn" data-page="catalog" onclick="showPage('catalog',this)"><span class="navicon">▤</span>Katalog Buku</button>
+  <button class="navbtn student-only" data-page="journal" onclick="showPage('journal',this)"><span class="navicon">✎</span>Jurnal Membaca</button>
+  <button class="navbtn admin-only" data-page="members" onclick="showPage('members',this)"><span class="navicon">♙</span>Kelola Pengguna</button>
+  <button class="navbtn admin-only" data-page="loans" onclick="showPage('loans',this)"><span class="navicon">⇄</span>Peminjaman</button>
+  <div class="side-label admin-only">Pengelolaan</div>
+  <button class="navbtn admin-only" onclick="openAddBook()"><span class="navicon">＋</span>Tambah Koleksi</button>
+ </aside>
+ <main class="main">
+  <section id="dashboardPage">
+   <div class="welcome"><div class="eyebrow" id="welcomeEyebrow">Dashboard administrator</div><h1 id="welcomeTitle">Selamat pagi!</h1><p id="welcomeText">Pantau koleksi dan aktivitas perpustakaan sekolah dari satu tempat.</p><div class="date-label" id="todayDate"></div></div>
+   <div class="stats" id="statsArea"></div>
+   <div class="content-grid">
+    <section class="panel"><div class="panel-head"><h3 id="featuredTitle">Koleksi Buku Terbaru</h3><small>Perpustakaan</small></div><div class="book-grid" id="featuredBooks"></div></section>
+    <section class="panel"><div class="panel-head"><h3 id="activityTitle">Aktivitas Terbaru</h3><small>Ringkasan</small></div><div id="activityList"></div></section>
+   </div>
+   <section class="panel" style="margin-top:14px"><div class="panel-head"><h3>Akses Cepat</h3><small>Menu pilihan</small></div><div class="quick-grid" id="quickGrid"></div></section>
+   <div class="notice">Mode demo offline: akun, katalog, dan aktivitas contoh tersimpan pada browser ini. Belum terhubung ke Google Sheets atau Google Drive.</div>
+  </section>
+  <section id="catalogPage" class="hidden">
+   <div class="page-title"><h2>Katalog Buku</h2><p>Jelajahi koleksi bacaan perpustakaan sekolah.</p></div>
+   <div class="panel"><div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px"><input id="catalogSearch" class="field" style="flex:1;min-width:180px" placeholder="Cari judul atau penulis..." oninput="renderCatalog()"><select id="catalogCategory" class="field" onchange="renderCatalog()"><option value="">Semua kategori</option></select></div><div class="book-grid" id="catalogBooks"></div></div>
+  </section>
+  <section id="journalPage" class="hidden">
+   <div class="page-title"><h2>Jurnal Membaca</h2><p>Catat pengalaman membaca buku hari ini.</p></div>
+   <div class="panel"><form onsubmit="saveJournal(event)"><label class="field-label">Judul buku</label><input id="journalBook" class="field" required placeholder="Buku yang kamu baca"><label class="field-label">Apa yang kamu pelajari?</label><input id="journalLearn" class="field" required placeholder="Tuliskan hal menarik dari bacaanmu"><button class="primary" style="margin-top:14px">Simpan Jurnal</button></form><div class="panel-head" style="margin-top:24px"><h3>Jurnal saya</h3></div><div id="journalList"></div></div>
+  </section>
+  <section id="membersPage" class="hidden">
+   <div class="page-title"><h2>Kelola Pengguna</h2><p>Admin dapat menambahkan akun pengelola dan akun siswa untuk akses perpustakaan.</p></div>
+   <div class="quick-grid" style="margin-bottom:14px">
+    <button class="quick" onclick="openUserModal('admin')"><span>🛡️</span><b>Tambah Admin</b><small>Buat akun administrator baru</small></button>
+    <button class="quick" onclick="openUserModal('student')"><span>🎒</span><b>Tambah Siswa</b><small>Daftarkan anggota perpustakaan</small></button>
+   </div>
+   <div class="panel" style="margin-bottom:14px"><div class="panel-head"><h3>Administrator</h3><small id="adminCount">0 akun</small></div><div id="adminTable" class="table-wrap"></div></div>
+   <div class="panel"><div class="panel-head"><h3>Anggota Siswa</h3><small id="studentCount">0 siswa</small></div><div id="studentTable" class="table-wrap"></div></div>
+   <div class="notice">Akun yang ditambahkan tersimpan pada browser/perangkat ini. Untuk penggunaan sekolah sesungguhnya, data akun perlu dipindahkan ke Google Sheets dan PIN perlu diamankan di sisi server.</div>
+  </section>
+  <section id="loansPage" class="hidden">
+   <div class="page-title"><h2>Peminjaman Buku</h2><p>Ringkasan transaksi peminjaman buku fisik.</p></div>
+   <div class="panel"><div class="empty">Modul transaksi peminjaman dan pengembalian akan dibangun pada tahap berikutnya.</div></div>
+  </section>
+ </main>
+</div>
+<footer class="footer">Tidung 2 Digital Library · UPT SPF SD Inpres Tidung 2</footer>
+</section>
+
+<div class="modal-back" id="bookModal" onclick="if(event.target===this)closeBookModal()"><div class="modal"><div class="modal-head"><h3>Tambah Koleksi Buku</h3><button class="x" onclick="closeBookModal()">✕</button></div><form onsubmit="saveBook(event)"><label class="field-label">Judul buku</label><input class="field" id="newTitle" required><label class="field-label">Penulis</label><input class="field" id="newAuthor"><label class="field-label">Kategori</label><select class="field" id="newCategory"><option>Cerita Anak</option><option>Pengetahuan</option><option>Pendidikan</option><option>Keagamaan</option><option>Ensiklopedia</option><option>Referensi Guru</option></select><label class="field-label">Untuk kelas</label><select class="field" id="newLevel"><option>1–3</option><option>4–6</option><option>1–6</option></select><button class="primary" style="margin-top:18px;width:100%">Simpan Buku</button></form></div></div>
+<div class="modal-back" id="userModal" onclick="if(event.target===this)closeUserModal()">
+ <div class="modal"><div class="modal-head"><h3 id="userModalTitle">Tambah Pengguna</h3><button class="x" onclick="closeUserModal()">✕</button></div>
+  <form onsubmit="saveUser(event)">
+   <input type="hidden" id="newUserRole">
+   <label class="field-label" id="newUserIdLabel">Username</label><input class="field" id="newUserId" required maxlength="40" autocomplete="off">
+   <label class="field-label">Nama lengkap</label><input class="field" id="newUserName" required maxlength="80" autocomplete="off">
+   <label class="field-label">PIN (minimal 4 digit)</label><input class="field" id="newUserPin" class="field" type="password" inputmode="numeric" minlength="4" maxlength="12" pattern="[0-9]{4,12}" required autocomplete="new-password">
+   <label class="field-label" id="newUserExtraLabel">Keterangan</label><input class="field" id="newUserExtra" maxlength="30" placeholder="Opsional">
+   <div class="modal-actions"><button type="button" class="btn soft" onclick="closeUserModal()">Batal</button><button class="primary" type="submit">Simpan Pengguna</button></div>
+  </form>
+ </div>
+</div>
+<script>
+const STORE='tidung2_dashboard_books_v2',JOURNAL='tidung2_demo_journal_v1',USERS_STORE='tidung2_demo_users_v1';
+const defaultUsers=[
+ {id:'admin',pin:'123456',name:'Administrator Perpustakaan',role:'admin',extra:'Pengelola utama',createdAt:'Akun awal'},
+ {id:'1234567890',pin:'1234',name:'Siswa Tidung 2',role:'student',extra:'Kelas 4',createdAt:'Akun contoh'}
+];
+let users=readUsers();
+const starter=[
+{id:'BK001',title:'Kancil dan Buaya',author:'Cerita rakyat',category:'Cerita Anak',level:'1–3',type:'Digital'},
+{id:'BK002',title:'Mengenal Alam Semesta',author:'Tim Edukasi',category:'Pengetahuan',level:'4–6',type:'Digital'},
+{id:'BK003',title:'Petualangan Si Semut',author:'Tim Literasi',category:'Cerita Anak',level:'1–3',type:'Fisik'},
+{id:'BK004',title:'Ensiklopedia Hewan',author:'Tim Penulis',category:'Ensiklopedia',level:'1–6',type:'Digital'},
+{id:'BK005',title:'Belajar Sains Sederhana',author:'Tim Edukasi',category:'Pendidikan',level:'4–6',type:'Digital'},
+{id:'BK006',title:'Kisah Teladan',author:'Tim Penulis',category:'Keagamaan',level:'1–6',type:'Fisik'}
+];
+let books=readBooks(),role='admin',currentUser=null;
+function readBooks(){try{let x=JSON.parse(localStorage.getItem(STORE));return Array.isArray(x)?x:starter.slice()}catch(e){return starter.slice()}}
+function saveBooks(){localStorage.setItem(STORE,JSON.stringify(books))}
+function readUsers(){try{let x=JSON.parse(localStorage.getItem(USERS_STORE));return Array.isArray(x)&&x.length?x:defaultUsers.slice()}catch(e){return defaultUsers.slice()}}
+function saveUsers(){localStorage.setItem(USERS_STORE,JSON.stringify(users))}
+function setRole(r){role=r;document.getElementById('adminTab').classList.toggle('active',r==='admin');document.getElementById('studentTab').classList.toggle('active',r==='student');document.getElementById('idLabel').textContent=r==='admin'?'Username admin':'NISN siswa';document.getElementById('loginId').placeholder=r==='admin'?'Masukkan username admin':'Masukkan NISN';document.getElementById('loginId').value='';document.getElementById('loginPin').value='';document.getElementById('loginError').classList.add('hidden');document.getElementById('loginHint').innerHTML=r==='admin'?'Demo offline: Admin <b>admin</b> · PIN <b>123456</b>.':'Demo offline: NISN <b>1234567890</b> · PIN <b>1234</b>.'+'<br>Login ini hanya untuk pratinjau; bukan autentikasi aman untuk penggunaan nyata.'}
+function login(e){e.preventDefault();let id=document.getElementById('loginId').value.trim(),pin=document.getElementById('loginPin').value,acc=users.find(u=>u.role===role&&u.id===id&&u.pin===pin);if(!acc){document.getElementById('loginError').classList.remove('hidden');return}currentUser=acc;document.getElementById('loginScreen').classList.add('hidden');document.getElementById('appScreen').classList.remove('hidden');startApp()}
+function logout(){currentUser=null;document.getElementById('appScreen').classList.add('hidden');document.getElementById('loginScreen').classList.remove('hidden');document.getElementById('loginId').value='';document.getElementById('loginPin').value='';setRole('admin')}
+function startApp(){let admin=currentUser.role==='admin';document.getElementById('userName').textContent=currentUser.name;document.getElementById('userRole').textContent=admin?'ADMINISTRATOR':'SISWA';document.querySelectorAll('.admin-only').forEach(x=>x.classList.toggle('hidden',!admin));document.querySelectorAll('.student-only').forEach(x=>x.classList.toggle('hidden',admin));document.getElementById('welcomeEyebrow').textContent=admin?'Dashboard administrator':'Ruang literasi siswa';document.getElementById('welcomeTitle').textContent=admin?'Selamat datang, Admin!':'Halo, teman literasi!';document.getElementById('welcomeText').textContent=admin?'Pantau koleksi dan aktivitas perpustakaan sekolah dari satu tempat.':'Yuk, pilih buku menarik dan luangkan waktu untuk membaca hari ini.';document.getElementById('todayDate').textContent=new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());document.getElementById('featuredTitle').textContent=admin?'Koleksi Buku Terbaru':'Rekomendasi Bacaan';document.getElementById('activityTitle').textContent=admin?'Aktivitas Terbaru':'Semangat Literasi';document.getElementById('activityList').innerHTML=admin?'<div class="activity"><div class="activity-icon">📚</div><div><b>Perpustakaan siap digunakan</b><small>Dashboard demo offline</small></div></div><div class="activity"><div class="activity-icon">👥</div><div><b>Data anggota belum dihubungkan</b><small>Menunggu integrasi database</small></div></div><div class="activity"><div class="activity-icon">🔄</div><div><b>Sinkronisasi belum aktif</b><small>Google Sheets akan dihubungkan berikutnya</small></div></div>':'<div class="activity"><div class="activity-icon">🌟</div><div><b>Target hari ini: baca 10–15 menit</b><small>Kebiasaan kecil membawa pengetahuan besar.</small></div></div><div class="activity"><div class="activity-icon">✍️</div><div><b>Jangan lupa isi jurnal membaca</b><small>Ceritakan hal baru yang kamu pelajari.</small></div></div>';document.getElementById('quickGrid').innerHTML=admin?'<button class="quick" onclick="showPage(\'catalog\')"><span>📚</span><b>Lihat katalog</b><small>Jelajahi koleksi</small></button><button class="quick" onclick="openAddBook()"><span>＋</span><b>Tambah buku</b><small>Input koleksi baru</small></button><button class="quick" onclick="showPage(\'loans\')"><span>⇄</span><b>Peminjaman</b><small>Kelola transaksi</small></button>':'<button class="quick" onclick="showPage(\'catalog\')"><span>📖</span><b>Cari buku</b><small>Temukan bacaan</small></button><button class="quick" onclick="showPage(\'journal\')"><span>✎</span><b>Jurnal membaca</b><small>Catat pengalaman</small></button><button class="quick" onclick="showPage(\'catalog\')"><span>⭐</span><b>Bacaan pilihan</b><small>Mulai menjelajah</small></button>';renderDashboard();renderUsers();showPage('dashboard',document.querySelector('[data-page="dashboard"]'))}
+function renderDashboard(){let admin=currentUser?.role==='admin';let stats=admin?[['Total koleksi',books.length,'📚'],['Buku digital',books.filter(b=>b.type==='Digital').length,'💻'],['Kategori',new Set(books.map(b=>b.category)).size,'▦'],['Transaksi aktif','—','⇄']]:[['Total koleksi',books.length,'📚'],['Buku digital',books.filter(b=>b.type==='Digital').length,'💻'],['Jurnal saya',getJournals().length,'✎'],['Target membaca','10 menit','⭐']];document.getElementById('statsArea').innerHTML=stats.map(s=>`<div class="stat"><div class="stat-top"><span>${s[0]}</span><i class="stat-icon">${s[2]}</i></div><b>${s[1]}</b><small>${admin?'Data demo lokal':'Informasi literasi'}</small></div>`).join('');document.getElementById('featuredBooks').innerHTML=books.slice(0,3).map((b,i)=>`<div class="book"><div class="cover c${i+1}">📘</div><div class="book-body"><b>${safe(b.title)}</b><small>${safe(b.author||'Penulis belum diisi')}</small><span class="tag">${safe(b.category)}</span><button class="tiny-btn" onclick="showPage('catalog')">Lihat katalog</button></div></div>`).join('')}
+function showPage(page,btn){['dashboard','catalog','journal','members','loans'].forEach(p=>document.getElementById(p+'Page').classList.toggle('hidden',p!==page));document.querySelectorAll('.navbtn').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');else{let n=document.querySelector(`[data-page="${page}"]`);if(n)n.classList.add('active')}if(page==='catalog')renderCatalog();if(page==='journal')renderJournals();if(page==='members')renderUsers()}
+function safe(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderCatalog(){let q=(document.getElementById('catalogSearch').value||'').toLowerCase(),cat=document.getElementById('catalogCategory').value;let cats=[...new Set(books.map(b=>b.category))].sort(),sel=document.getElementById('catalogCategory'),old=sel.value;sel.innerHTML='<option value="">Semua kategori</option>'+cats.map(c=>`<option>${safe(c)}</option>`).join('');sel.value=cats.includes(old)?old:'';let list=books.filter(b=>(!q||(b.title+' '+b.author).toLowerCase().includes(q))&&(!cat||b.category===cat));document.getElementById('catalogBooks').innerHTML=list.length?list.map((b,i)=>`<div class="book"><div class="cover c${i%4+1}">📘</div><div class="book-body"><b>${safe(b.title)}</b><small>${safe(b.author||'Penulis belum diisi')}</small><span class="tag">${safe(b.category)} · Kelas ${safe(b.level)}</span>${currentUser.role==='admin'?'<button class="tiny-btn" onclick="removeBook(\''+b.id+'\')">Hapus koleksi</button>':''}</div></div>`).join(''):'<div class="empty">Buku tidak ditemukan.</div>'}
+function openAddBook(){document.getElementById('bookModal').classList.add('show')}
+function closeBookModal(){document.getElementById('bookModal').classList.remove('show')}
+function saveBook(e){e.preventDefault();books.unshift({id:'BK'+Date.now(),title:document.getElementById('newTitle').value.trim(),author:document.getElementById('newAuthor').value.trim(),category:document.getElementById('newCategory').value,level:document.getElementById('newLevel').value,type:'Digital'});saveBooks();e.target.reset();closeBookModal();renderDashboard();renderCatalog()}
+function removeBook(id){if(!confirm('Hapus buku ini dari demo lokal?'))return;books=books.filter(b=>b.id!==id);saveBooks();renderDashboard();renderCatalog()}
+function openUserModal(userRole){
+ if(currentUser?.role!=='admin'){alert('Hanya admin yang dapat menambahkan pengguna.');return}
+ document.getElementById('newUserRole').value=userRole;
+ document.getElementById('userModalTitle').textContent=userRole==='admin'?'Tambah Admin Baru':'Tambah Anggota Siswa';
+ document.getElementById('newUserIdLabel').textContent=userRole==='admin'?'Username admin':'NISN siswa';
+ document.getElementById('newUserId').placeholder=userRole==='admin'?'Contoh: admin2':'Masukkan NISN siswa';
+ document.getElementById('newUserExtraLabel').textContent=userRole==='admin'?'Jabatan / keterangan':'Kelas / rombel';
+ document.getElementById('newUserExtra').placeholder=userRole==='admin'?'Contoh: Petugas Perpustakaan':'Contoh: Kelas 5A';
+ document.getElementById('newUserId').value='';
+ document.getElementById('newUserName').value='';
+ document.getElementById('newUserPin').value='';
+ document.getElementById('newUserExtra').value='';
+ document.getElementById('userModal').classList.add('show');
+}
+function closeUserModal(){document.getElementById('userModal').classList.remove('show')}
+function saveUser(e){
+ e.preventDefault();
+ if(currentUser?.role!=='admin'){alert('Akses ditolak.');return}
+ const userRole=document.getElementById('newUserRole').value;
+ const id=document.getElementById('newUserId').value.trim();
+ const name=document.getElementById('newUserName').value.trim();
+ const pin=document.getElementById('newUserPin').value;
+ const extra=document.getElementById('newUserExtra').value.trim();
+ if(!/^[0-9]{4,12}$/.test(pin)){alert('PIN harus terdiri dari 4 sampai 12 angka.');return}
+ if(users.some(u=>u.role===userRole&&u.id.toLowerCase()===id.toLowerCase())){alert(userRole==='admin'?'Username admin sudah digunakan.':'NISN sudah terdaftar.');return}
+ if(userRole==='student'&&!/^[0-9]{8,20}$/.test(id)){alert('NISN harus berupa 8–20 digit angka.');return}
+ if(userRole==='admin'&&!/^[a-zA-Z0-9._-]{3,40}$/.test(id)){alert('Username admin minimal 3 karakter dan hanya boleh berisi huruf, angka, titik, garis bawah, atau tanda hubung.');return}
+ users.push({id,pin,name,role:userRole,extra,createdAt:new Date().toLocaleDateString('id-ID')});
+ saveUsers();
+ closeUserModal();
+ renderUsers();
+ alert(userRole==='admin'?'Akun admin berhasil ditambahkan.':'Anggota siswa berhasil didaftarkan.');
+}
+function renderUsers(){
+ const admins=users.filter(u=>u.role==='admin');
+ const students=users.filter(u=>u.role==='student');
+ const makeTable=(list,kind)=>{
+  if(!list.length)return `<div class="empty">Belum ada data ${kind==='admin'?'admin':'siswa'}.</div>`;
+  const rows=list.map(u=>{
+   const action=(u.id===currentUser.id&&u.role===currentUser.role)
+    ? '<span class="tag">Akun aktif</span>'
+    : `<button class="btn danger" style="padding:6px 9px" onclick="deleteUser('${u.role}',${JSON.stringify(u.id)})">Hapus</button>`;
+   return `<tr><td>${safe(u.id)}</td><td>${safe(u.name)}</td><td>${safe(u.extra||'-')}</td><td>${action}</td></tr>`;
+  }).join('');
+  return `<table class="data-table"><thead><tr><th>Identitas</th><th>Nama</th><th>Keterangan</th><th>Aksi</th></tr></thead><tbody>${rows}</tbody></table>`;
+ };
+ document.getElementById('adminCount').textContent=admins.length+' akun';
+ document.getElementById('studentCount').textContent=students.length+' siswa';
+ document.getElementById('adminTable').innerHTML=makeTable(admins,'admin');
+ document.getElementById('studentTable').innerHTML=makeTable(students,'student');
+}
+function deleteUser(userRole,id){
+ if(currentUser?.role!=='admin'){alert('Akses ditolak.');return}
+ if(!confirm('Hapus akun '+id+'?'))return;
+ users=users.filter(u=>!(u.role===userRole&&u.id===id));
+ saveUsers();renderUsers();
+}
+function getJournals(){try{return JSON.parse(localStorage.getItem(JOURNAL)||'[]')}catch(e){return []}}
+function saveJournal(e){e.preventDefault();let arr=getJournals();arr.unshift({book:document.getElementById('journalBook').value,learn:document.getElementById('journalLearn').value,date:new Date().toLocaleDateString('id-ID')});localStorage.setItem(JOURNAL,JSON.stringify(arr));e.target.reset();renderJournals();renderDashboard();alert('Jurnal membaca tersimpan di perangkat ini.')}
+function renderJournals(){let arr=getJournals();document.getElementById('journalList').innerHTML=arr.length?arr.map(j=>`<div class="activity"><div class="activity-icon">📖</div><div><b>${safe(j.book)}</b><small>${safe(j.learn)} · ${safe(j.date)}</small></div></div>`).join(''):'<div class="empty">Belum ada jurnal membaca. Yuk, catat buku pertamamu!</div>'}
+</script>
+</body>
+</html>
